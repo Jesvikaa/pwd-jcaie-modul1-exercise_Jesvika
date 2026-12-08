@@ -28,6 +28,10 @@ After saving the data, display:
 Expenses successfully saved.
 """
 
+
+import os     # memanggil modul bawaan Python untuk urusan path
+
+
 expenses = [
     {"category": "Food and Beverage", "amount": 50000},
     {"category": "Transportation", "amount": 20000},
@@ -35,3 +39,17 @@ expenses = [
 ]
 
 # Write your solution below
+
+
+# Tentukan lokasi file: folder tempat file .py ini, naik 1 folder, lalu masuk data/
+base_dir = os.path.dirname(os.path.abspath(__file__))
+file_path = os.path.join(base_dir, "..", "data", "expenses.txt")
+
+# Buka file dalam mode tulis ("w"), otomatis ditutup setelah blok with selesai
+with open(file_path, "w") as file:
+    # Tulis setiap expense sebagai satu baris
+    for expense in expenses:
+        file.write(f"{expense['category']},{expense['amount']}\n")
+
+# Beri tahu user bahwa proses simpan berhasil
+print("Expenses successfully saved.")
