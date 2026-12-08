@@ -25,3 +25,13 @@ expenses = [
 ]
 
 # Write your solution below
+
+# Siapkan variabel penampung total, mulai dari 0
+total = 0
+
+# Loop setiap expense di dalam list
+for expense in expenses:
+        total += expense["amount"]    # Tambahkan amount expense ini ke total
+
+# Tampilkan hasil sesuai format di soal
+print(f"Total Expense: Rp{total}")
