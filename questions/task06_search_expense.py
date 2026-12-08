@@ -39,3 +39,20 @@ expenses = [
 ]
 
 # Write your solution below
+
+# Minta user memasukkan kategori yang dicari
+keyword = input("Enter category: ").strip()
+
+# Flag penanda: apakah ada expense yang cocok?
+found = False
+
+# Cek setiap expense satu per satu
+for expense in expenses:
+    # Kalau kategorinya sama dengan yang dicari, tampilkan
+    if expense["category"] == keyword:
+        print(f"{expense['category']} : Rp{expense['amount']}")
+        found = True  # tandai bahwa minimal ada 1 yang cocok
+
+# Setelah loop selesai, kalau tidak ada yang cocok sama sekali
+if not found:
+    print("Expense not found.")
