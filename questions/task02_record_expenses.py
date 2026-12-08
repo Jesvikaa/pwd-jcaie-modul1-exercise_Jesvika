@@ -24,3 +24,29 @@ expenses = [
 """
 
 # Write your solution below
+
+# Siapkan list kosong untuk menampung semua pengeluaran
+expenses = []
+
+# Loop sebanyak 5 kali, karena soal meminta 5 pengeluaran
+for i in range(5):
+    print(f"\nExpense {i + 1}")
+
+    # Minta input kategori, .strip() membuang spasi di awal/akhir
+    category = input("Category: ").strip()
+
+    # Minta input jumlah, ubah dari string ke integer dengan int()
+    amount = int(input("Amount: "))
+
+    # Bungkus kategori dan jumlah menjadi satu dictionary
+    expense = {
+        "category": category,
+        "amount": amount,
+    }
+
+    # Tambahkan dictionary tersebut ke dalam list
+    expenses.append(expense)
+
+# Tampilkan isi list untuk memastikan data tersimpan
+print("\nAll expenses:")
+print(expenses)
