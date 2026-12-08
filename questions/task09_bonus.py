@@ -107,10 +107,14 @@ FILE_PATH = os.path.join(BASE_DIR, "..", "data", "expenses.txt")
 
 def add_expense(expenses):
     """Meminta input kategori & amount, lalu menambahkannya ke list."""
-    category = input("Category: ").strip()
+    # Peta huruf kecil -> nama resmi, misal "others" -> "Others"
+    category_map = {c.lower(): c for c in VALID_CATEGORIES}
 
-    # Validasi kategori
-    if category not in VALID_CATEGORIES:
+    # Validasi kategori (tidak sensitif huruf besar/kecil)
+    user_input = input("Category: ").strip().lower()
+    category = category_map.get(user_input)  # None kalau tidak ditemukan
+
+    if category is None:
         print("Invalid category!")
         print("Valid categories:", ", ".join(VALID_CATEGORIES))
         return
@@ -156,7 +160,8 @@ def search_expense(expenses):
     found = False
 
     for expense in expenses:
-        if expense["category"] == keyword:
+        # Bandingkan dalam huruf kecil supaya tidak sensitif huruf besar/kecil
+        if expense["category"].lower() == keyword.lower():
             print(f"{expense['category']} : Rp{expense['amount']}")
             found = True
 
